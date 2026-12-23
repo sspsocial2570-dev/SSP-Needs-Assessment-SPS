@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Prompt", "IBM Plex Sans Thai", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Thai", "Sarabun", ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy-950: #0B1F3A;
+  --color-navy-900: #0F2A56;
+  --color-royal-700: #1D4ED8;
+  --color-royal-600: #2563EB;
+  --color-soft-bg: #EFF6FF;
+  --color-soft-border: #BFDBFE;
+  --color-surface-canvas: #F8FAFC;
+  --color-surface-card: #FFFFFF;
+  --color-ink-primary: #0F172A;
+  --color-ink-secondary: #334155;
+  --color-ink-muted: #64748B;
+  --color-line-subtle: #E2E8F0;
+  --color-teal-ok: #0D9488;
+  --color-amber-warn: #D97706;
+  --color-crimson-alert: #DC2626;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-heading);
+    text-wrap: balance;
+  }
+
+  body {
+    background-color: #F8FAFC;
+    color: #0F172A;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth print styles for executive dashboard reports & focused section printing */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+  section, article, .print-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  body.print-focused-mode .print-scope-item {
+    display: none !important;
+  }
+  body.print-focused-mode .print-scope-item.print-selected {
+    display: block !important;
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+  }
+  body.print-focused-mode .print-grid-flatten {
+    display: block !important;
+  }
+  body.print-focused-mode .print-grid-flatten > * + * {
+    margin-top: 1.25rem;
+  }
+}
+
+/* Hide scrollbars nicely for horizontal tab strips on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

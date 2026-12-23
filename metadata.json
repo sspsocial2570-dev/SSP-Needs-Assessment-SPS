@@ -1,0 +1,6 @@
+{
+  "name": "SSP Needs Assessment - Sikhoraphum Phisai School",
+  "description": "ระบบแบบประเมินความต้องการที่จำเป็นของผู้เรียนและแดชบอร์ดวิเคราะห์ผล PNI Modified แผนการเรียนสังคมศาสตร์ (Social Science Program : SSP) โรงเรียนศีขรภูมิพิสัย สพม.สุรินทร์",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
